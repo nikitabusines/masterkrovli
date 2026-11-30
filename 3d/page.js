@@ -1,4 +1,8 @@
 const story = document.querySelector('.story');
+const journey = document.querySelector('.journey');
+const opening = document.querySelector('.opening');
+const openingPhoto = document.querySelector('.opening-photo');
+const modelAnchor = document.querySelector('#model');
 const stage = document.querySelector('#stage');
 const frame = document.querySelector('.frame');
 const chapter = document.querySelector('#chapter');
@@ -36,31 +40,71 @@ function setProgress(value) {
     ));
   }
 }
+// The first part of the scroll dissolves the photograph. The rest drives
+// the roof assembly, leaving normal document flow below the sticky scene.
+let sceneRequested = false;
+function loadScene() {
+  if (sceneRequested) return;
+  sceneRequested = true;
+  import('./scene.js').catch(() => {
+    // The two local posters and their controls work without the renderer.
+  });
+}
 function fromScroll() {
   scheduled = 0;
-  if (reduced.matches) return;
-  const distance = story.offsetHeight - frame.offsetHeight;
-  if (distance > 0) setProgress(-story.getBoundingClientRect().top / distance);
+  const offset = -journey.getBoundingClientRect().top;
+  if (reduced.matches) {
+    document.body.classList.toggle('at-cover', offset < opening.offsetHeight - 72);
+    if (offset + innerHeight > modelAnchor.offsetTop && story.getBoundingClientRect().bottom > 0) loadScene();
+    return;
+  }
+
+  const introDistance = Math.max(1, modelAnchor.offsetTop);
+  const fraction = Math.max(0, Math.min(1, offset / introDistance));
+  const fade = fraction * fraction * (3 - 2 * fraction);
+  opening.style.opacity = String(1 - fade);
+  openingPhoto.style.transform = 'scale(' + (1 + fade * .065) + ')';
+  opening.style.visibility = fraction >= 1 ? 'hidden' : 'visible';
+  opening.inert = fraction >= .7;
+  frame.inert = fraction < .7;
+  frame.style.opacity = String(Math.min(1, fade * 1.3));
+  document.body.classList.toggle('at-cover', fraction < .5);
+  if (fraction > .06 && story.getBoundingClientRect().bottom > 0) loadScene();
+
+  const modelDistance = story.offsetHeight - frame.offsetHeight - introDistance;
+  if (modelDistance > 0) setProgress((offset - introDistance) / modelDistance);
 }
 function update() {
   if (!scheduled) scheduled = requestAnimationFrame(fromScroll);
 }
 function motionMode() {
+  journey.classList.toggle('cinematic', !reduced.matches);
   document.querySelector('#gesture').textContent = reduced.matches
     ? 'Выберите вид модели' : 'Прокрутите, чтобы разобрать модель';
-  if (reduced.matches) setProgress(progress >= .52 ? 1 : 0);
-  else fromScroll();
+  if (reduced.matches) {
+    opening.style.opacity = '';
+    opening.style.visibility = '';
+    openingPhoto.style.transform = '';
+    frame.style.opacity = '';
+    opening.inert = frame.inert = false;
+    setProgress(progress >= .52 ? 1 : 0);
+  }
+  fromScroll();
 }
 views.forEach(button => button.addEventListener('click', () => {
   const value = button.dataset.view === 'layers' ? 1 : 0;
+  loadScene();
   setProgress(value);
   if (!reduced.matches) {
     const start = story.getBoundingClientRect().top + scrollY;
-    scrollTo(0, start + value * (story.offsetHeight - frame.offsetHeight));
+    const introDistance = modelAnchor.offsetTop;
+    const modelDistance = story.offsetHeight - frame.offsetHeight - introDistance;
+    scrollTo(0, start + introDistance + value * modelDistance);
   }
 }));
 addEventListener('scroll', update, { passive: true });
 addEventListener('resize', update);
+addEventListener('pageshow', update);
 reduced.addEventListener('change', motionMode);
 motionMode();
 

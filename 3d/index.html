@@ -4,23 +4,40 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080808">
-  <meta name="description" content="МастерКровли. Кровельные работы в Мариуполе и пригороде с 2006 года. Интерактивная модель кровли, фотографии объектов и контакты мастера.">
+  <meta name="description" content="МастерКровли. Кровельные работы в Мариуполе и пригороде с 2006 года. Фотографии объектов, устройство крыши в 3D, примерные цены на работы и контакты мастера.">
   <title>МастерКровли — кровля в деталях</title>
   <link rel="icon" href="../assets/favicon.svg">
   <link rel="preload" as="font" type="font/ttf" crossorigin href="media/inter-tight.ttf">
   <link rel="stylesheet" href="studio.css">
   <script src="page.js" defer></script>
-  <script type="module" src="scene.js"></script>
+  <link rel="preload" as="image" href="../assets/work-5.jpg">
 </head>
 <body>
   <a class="skip" href="#services">Перейти к услугам</a>
   <header class="mast">
-    <a class="brand" href="#model" aria-label="МастерКровли, к началу"><i class="mark" aria-hidden="true"><b></b><b></b><b></b></i>МастерКровли<span>.</span></a>
-    <nav aria-label="Разделы сайта"><a href="#model">Модель</a><a href="#services">Услуги</a><a href="#projects">Объекты</a></nav>
+    <a class="brand" href="#home" aria-label="МастерКровли, к началу"><i class="mark" aria-hidden="true"><b></b><b></b><b></b></i>МастерКровли<span>.</span></a>
+    <nav aria-label="Разделы сайта"><a href="#model">Крыша в 3D</a><a href="#prices">Цены</a><a href="#services">Услуги</a><a href="#projects">Объекты</a></nav>
     <a class="contact-link" href="#contact">Обсудить проект <b aria-hidden="true">+</b></a>
   </header>
   <main>
-    <section class="story" id="model" aria-label="Устройство кровли">
+    <div class="journey" id="home">
+      <section class="opening" aria-labelledby="cover-title">
+        <img class="opening-photo" src="../assets/work-5.jpg" width="800" height="600"
+             fetchpriority="high" alt="Вид с конька готовой металлической крыши на соседние дома и сады">
+        <div class="opening-content">
+          <p class="opening-place">Мариуполь и пригород</p>
+          <h1 id="cover-title">Кровельные <br>работы<span>.</span></h1>
+          <div class="opening-foot">
+            <p>Монтируем крыши с 2006 года.<br>Доставляем материалы на объект.</p>
+            <div class="opening-actions">
+              <a class="primary-action" href="#model">Рассмотреть в 3D</a>
+              <a class="secondary-action" href="#prices">Примерные цены</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <span class="model-anchor" id="model" tabindex="-1" aria-label="Перейти к объёмной модели"></span>
+      <section class="story" aria-label="Устройство кровли">
       <div class="frame">
         <div class="scene-top"><span class="indexlabel"><i></i> Кровельные работы</span><span>Мариуполь и пригород</span></div>
         <div class="stage" id="stage" role="img" aria-label="Объёмная модель двускатной крыши с металлическим покрытием и деревянными стропилами">
@@ -37,14 +54,36 @@
           </div>
         </div>
         <div class="hero-info">
-          <div class="headline"><p class="meta" id="chapter">Конструкция / общий вид</p><h1>Кровля в деталях<span>.</span></h1></div>
-          <div class="hero-aside"><p id="scene-description">Металл, дерево и точная геометрия скатов. Рассмотрите модель крыши снаружи и изнутри.</p><a class="explore" href="#services">Перейти к услугам</a></div>
+          <div class="headline"><p class="meta" id="chapter">Конструкция / общий вид</p><h2 class="model-title">Кровля в деталях<span>.</span></h2></div>
+          <div class="hero-aside"><p id="scene-description">Металл, дерево и точная геометрия скатов. Рассмотрите модель крыши снаружи и изнутри.</p><a class="explore" href="#prices">Посмотреть цены на работы</a></div>
         </div>
         <div class="frame-base"><span id="gesture">Прокрутите, чтобы разобрать модель</span><span class="track"><i></i></span><span id="fraction">01 / 02</span></div>
       </div>
     </section>
+    </div>
+    <section class="prices wrap" id="prices" aria-labelledby="prices-heading">
+      <div class="price-intro">
+        <p class="meta">Примерный прайс</p>
+        <h2 id="prices-heading">Стоимость<br>работ<span>.</span></h2>
+        <p class="price-note">Ориентиры из открытого прайса на кровельные работы. Материалы и доставка оплачиваются отдельно. Смету для вашего дома уточните у мастера.</p>
+        <a class="price-action" href="tel:+79495539801">Уточнить стоимость</a>
+      </div>
+      <div class="rates">
+        <table aria-label="Примеры стоимости отдельных кровельных работ">
+          <thead><tr><th scope="col">Вид работы</th><th scope="col">Ориентир</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Демонтаж металлочерепицы</th><td>от 125 ₽<small> / м²</small></td></tr>
+            <tr><th scope="row">Монтаж стропил</th><td>от 360 ₽<small> / м²</small></td></tr>
+            <tr><th scope="row">Монтаж профнастила</th><td>от 255 ₽<small> / м²</small></td></tr>
+            <tr><th scope="row">Устройство фальцевой кровли</th><td>от 410 ₽<small> / м²</small></td></tr>
+            <tr><th scope="row">Монтаж водосточного желоба</th><td>от 180 ₽<small> / пог. м</small></td></tr>
+          </tbody>
+        </table>
+        <p class="rate-source">Для сравнения использован <a href="https://mariupol.krovla-pro.ru/tseny/" target="_blank" rel="noopener noreferrer">прайс «КровельщикPRO»</a>.</p>
+      </div>
+    </section>
     <section class="services wrap" id="services">
-      <div class="section-title"><p class="meta">Услуги</p><h2>Работа с объектом<span>.</span></h2></div>
+      <div class="section-title"><p class="meta">Услуги</p><h2>Чем можем помочь<span>?</span></h2></div>
       <div class="service-rows">
         <details open><summary>Кровельные работы</summary><p>Кровля для частных домов в Мариуполе и пригороде. Позвоните мастеру, чтобы обсудить состояние крыши, материалы и объём работ.</p></details>
         <details><summary>Доставка материалов</summary><p>Доставляем материалы по оптовым ценам. Наличие и стоимость доставки до вашего объекта уточняйте по телефону.</p></details>
