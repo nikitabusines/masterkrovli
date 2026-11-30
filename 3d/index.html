@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="МастерКровли. Кровельные работы в Мариуполе и пригороде с 2006 года. Интерактивная модель кровли, фотографии объектов и контакты мастера.">
+  <title>МастерКровли — кровля в деталях</title>
+  <link rel="icon" href="../assets/favicon.svg">
+  <link rel="preload" as="font" type="font/ttf" crossorigin href="media/inter-tight.ttf">
+  <link rel="stylesheet" href="studio.css">
+  <script src="page.js" defer></script>
+  <script type="module" src="scene.js"></script>
+</head>
+<body>
+  <a class="skip" href="#services">Перейти к услугам</a>
+  <header class="mast">
+    <a class="brand" href="#model" aria-label="МастерКровли, к началу"><i class="mark" aria-hidden="true"><b></b><b></b><b></b></i>МастерКровли<span>.</span></a>
+    <nav aria-label="Разделы сайта"><a href="#model">Модель</a><a href="#services">Услуги</a><a href="#projects">Объекты</a></nav>
+    <a class="contact-link" href="#contact">Обсудить проект <b aria-hidden="true">+</b></a>
+  </header>
+  <main>
+    <section class="story" id="model" aria-label="Устройство кровли">
+      <div class="frame">
+        <div class="scene-top"><span class="indexlabel"><i></i> Кровельные работы</span><span>Мариуполь и пригород</span></div>
+        <div class="stage" id="stage" role="img" aria-label="Объёмная модель двускатной крыши с металлическим покрытием и деревянными стропилами">
+          <picture class="poster"><img src="media/assembled.webp" alt=""></picture>
+          <span class="callout callout-seam" aria-hidden="true">Фальцевый шов<i></i></span>
+          <span class="callout callout-frame" aria-hidden="true">Стропильная ферма<i></i></span>
+          <div class="stage-cross c1"></div><div class="stage-cross c2"></div>
+        </div>
+        <div class="stage-toolbar">
+          <span class="stage-label"><span class="model-icon" aria-hidden="true">◇</span> Модель кровли</span>
+          <div class="modes" role="group" aria-label="Вид модели">
+            <button type="button" data-view="assembled" aria-pressed="true">В сборе</button>
+            <button type="button" data-view="layers" aria-pressed="false">По слоям</button>
+          </div>
+        </div>
+        <div class="hero-info">
+          <div class="headline"><p class="meta" id="chapter">Конструкция / общий вид</p><h1>Кровля в деталях<span>.</span></h1></div>
+          <div class="hero-aside"><p id="scene-description">Металл, дерево и точная геометрия скатов. Рассмотрите модель крыши снаружи и изнутри.</p><a class="explore" href="#services">Перейти к услугам</a></div>
+        </div>
+        <div class="frame-base"><span id="gesture">Прокрутите, чтобы разобрать модель</span><span class="track"><i></i></span><span id="fraction">01 / 02</span></div>
+      </div>
+    </section>
+    <section class="services wrap" id="services">
+      <div class="section-title"><p class="meta">Услуги</p><h2>Работа с объектом<span>.</span></h2></div>
+      <div class="service-rows">
+        <details open><summary>Кровельные работы</summary><p>Кровля для частных домов в Мариуполе и пригороде. Позвоните мастеру, чтобы обсудить состояние крыши, материалы и объём работ.</p></details>
+        <details><summary>Доставка материалов</summary><p>Доставляем материалы по оптовым ценам. Наличие и стоимость доставки до вашего объекта уточняйте по телефону.</p></details>
+        <details><summary>Монтаж заборов</summary><p>Устанавливаем ограждения для домов и участков. Пример готового забора и ворот можно посмотреть в разделе объектов.</p></details>
+      </div>
+    </section>
+    <section class="projects wrap" id="projects">
+      <div class="projects-head"><div><p class="meta">Портфолио</p><h2>На объектах<span>.</span></h2></div><a class="underline" href="https://t.me/masterkrovlimariupol">Все работы в Telegram</a></div>
+      <div class="portfolio-tools"><div class="filters" role="group" aria-label="Фильтр фотографий"><button data-filter="all" aria-pressed="true">Все работы</button><button data-filter="roof" aria-pressed="false">Кровля</button><button data-filter="fence" aria-pressed="false">Заборы</button></div></div>
+      <div class="gallery">
+        <button class="project" data-kind="roof"><img src="../assets/work-5.jpg" loading="lazy" alt="Вид на металлическую кровлю с конька"><span>Металлическая кровля<i aria-hidden="true">+</i></span></button>
+        <button class="project" data-kind="roof"><img src="../assets/work-7.jpg" loading="lazy" alt="Двускатная крыша частного дома"><span>Двускатная крыша<i aria-hidden="true">+</i></span></button>
+        <button class="project" data-kind="roof"><img src="../assets/work-9.jpg" loading="lazy" alt="Крыша кирпичного дома со стороны фасада"><span>Кровля и детали<i aria-hidden="true">+</i></span></button>
+        <button class="project" data-kind="fence"><img src="../assets/work-13.jpg" loading="lazy" alt="Уличное ограждение и ворота"><span>Ограждение участка<i aria-hidden="true">+</i></span></button>
+      </div>
+    </section>
+    <section class="contact wrap" id="contact"><div><p class="meta">Мариуполь · Работаем с 2006 года</p><h2>Обсудим<br>вашу кровлю<span>?</span></h2></div><div class="numbers"><a href="tel:+79495539801">+7 949 553-98-01</a><a href="tel:+79499046162">+7 949 904-61-62</a><a class="underline" href="https://t.me/masterkrovlimariupol">Канал мастера в Telegram</a></div></section>
+  </main>
+  <footer class="wrap"><span>Демонстрационный сайт · МастерКровли</span><a href="https://t.me/mitaxspace">Концепт MiTa-X</a></footer>
+  <dialog id="lightbox"><button type="button" aria-label="Закрыть фото">×</button><img alt=""><p></p></dialog>
+</body>
+</html>
